@@ -1,0 +1,112 @@
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#app {
+  width: min(1200px, 95vw);
+  margin: 20px auto;
+}
+
+#controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+#controls button {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+#controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#main {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 12px;
+  align-items: start;
+}
+
+#chartCanvas {
+  border: 1px solid black;
+  display: block;
+}
+
+#canvasWrap {
+  position: relative;
+  width: fit-content;
+}
+
+#tooltip {
+  position: absolute;
+  pointer-events: none;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  border: 1px solid #333;
+  background: rgba(255,255,255,0.95);
+  color: #000;
+  transform: translate(10px, -10px);
+  white-space: nowrap;
+}
+
+.hidden {
+  display: none;
+}
+
+#stats {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+#stats hr {
+  margin: 10px 0;
+}
+
+.smallNote {
+  font-size: 12px;
+  color: #555;
+}
+
+body.theme-dark {
+  background: #111;
+  color: #eee;
+}
+
+body.theme-dark #controls,
+body.theme-dark #stats {
+  border-color: #444;
+}
+
+body.theme-dark #tooltip {
+  background: rgba(30,30,30,0.95);
+  color: #fff;
+  border-color: #aaa;
+}
+
+body.theme-contrast {
+  background: #000;
+  color: #fff;
+}
+
+body.theme-contrast #controls,
+body.theme-contrast #stats {
+  border-color: #fff;
+}
+
+body.theme-contrast #tooltip {
+  background: #fff;
+  color: #000;
+  border-color: #000;
+}

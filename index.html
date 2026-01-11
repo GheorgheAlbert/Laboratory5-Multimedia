@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Seminar 5 - Dynamic Chart</title>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+  <div id="app">
+    <h2>Dynamic Chart Visualization (Canvas)</h2>
+
+    <div id="controls">
+      <button id="toggleBtn">Pause</button>
+      <button id="resetBtn">Reset</button>
+      <button id="exportBtn">Export PNG</button>
+
+      <label>
+        Speed (ms):
+        <input id="speedInput" type="range" min="100" max="2000" step="100" value="1000">
+        <span id="speedValue">1000</span>
+      </label>
+
+      <label>
+        Min:
+        <input id="minInput" type="number" value="0">
+      </label>
+
+      <label>
+        Max:
+        <input id="maxInput" type="number" value="600">
+      </label>
+
+      <label>
+        <input id="gridToggle" type="checkbox" checked>
+        Grid
+      </label>
+
+      <label>
+        <input id="smoothToggle" type="checkbox">
+        Smoothing
+      </label>
+
+      <label>
+        Chart Type:
+        <select id="chartType">
+          <option value="line" selected>Line</option>
+          <option value="area">Area</option>
+          <option value="bar">Bar</option>
+          <option value="scatter">Scatter</option>
+        </select>
+      </label>
+
+      <label>
+        Theme:
+        <select id="themeSelect">
+          <option value="light" selected>Light</option>
+          <option value="dark">Dark</option>
+          <option value="contrast">High Contrast</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="main">
+      <div id="canvasWrap">
+        <canvas id="chartCanvas" width="900" height="600"></canvas>
+        <div id="tooltip" class="hidden"></div>
+      </div>
+
+      <div id="stats">
+        <h3>Stats</h3>
+        <div><strong>Current:</strong> <span id="statCurrent">-</span></div>
+        <div><strong>Min:</strong> <span id="statMin">-</span></div>
+        <div><strong>Max:</strong> <span id="statMax">-</span></div>
+        <div><strong>Average:</strong> <span id="statAvg">-</span></div>
+        <div><strong>Trend:</strong> <span id="statTrend">-</span></div>
+        <hr>
+        <div class="smallNote">
+          Tooltip: move mouse over the chart area.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts/chart.js"></script>
+</body>
+</html>
